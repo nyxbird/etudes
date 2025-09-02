@@ -38,7 +38,7 @@ fn neighbor_count(i: usize, j: usize, grid: &Vec<Vec<bool>>) -> u8 {
             if *val {count += 1;}
         }
     }
-    return count;
+    count
 }
 
 fn step(grid: &mut Vec<Vec<bool>>) {
