@@ -31,7 +31,7 @@ fn neighbor_count(i: usize, j: usize, grid: &Vec<Vec<bool>>) -> u8 {
             let val = 
                 grid
                 .get((di+i as i32) as usize)
-                .map(|r : &Vec<bool>|
+                .map(|r|
                     r.get((dj+j as i32) as usize)
                     .unwrap_or(&false)
                 ).unwrap_or(&false);
@@ -44,7 +44,7 @@ fn neighbor_count(i: usize, j: usize, grid: &Vec<Vec<bool>>) -> u8 {
 fn step(grid: &mut Vec<Vec<bool>>) {
     let orig = grid.clone();
     for i in 0..grid.len() {
-        for j in 0..grid.len() {
+        for j in 0..grid[i].len() {
             let n = neighbor_count(i, j, &orig);
             if grid[i][j] && (n < 2 || n > 3) {
                 grid[i][j] = false;
@@ -66,4 +66,24 @@ pub fn run(cells: Vec<(usize, usize)>, h: usize, w: usize, steps: u32) {
         step(&mut grid);
         show_grid(&grid);
     }
+}
+
+pub fn lines_test() {
+    let mut cells = Vec::new();
+    for i in 0..19 {
+        if i>1&&i%6!=1 {cells.push((4, i));}
+    }
+    run(
+        cells,
+        9, 21,
+        9
+    );
+}
+
+pub fn glider_test() {
+    run(
+        vec![(0, 0), (1, 1), (1, 2), (2, 0), (2, 1)],
+        8, 8,
+        16
+    );
 }
