@@ -1,5 +1,7 @@
 use std::vec;
 
+use rand::Rng;
+
 fn show_grid(grid: &Vec<Vec<bool>>) {
 	println!("\n");
 	print!("\x1b[2J\x1b[H");
@@ -86,4 +88,17 @@ pub fn glider_test() {
 		8, 8,
 		16
 	);
+}
+
+pub fn run_rand(w: usize, h: usize, p: f64, steps: u32) {
+	let mut rng = rand::rng();
+	let mut cells = Vec::new();
+	for y in 0..h {
+		for x in 0..w {
+			if rng.random_bool(p) {
+				cells.push((y, x))
+			}
+		}
+	}
+	run(cells, h, w, steps);
 }
