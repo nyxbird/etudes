@@ -127,14 +127,15 @@ pub fn run_complete(n: usize) {
 
 pub fn run_rand(n: usize, p: f64) {
    let mut rng = rand::rng();
-   let mut graph = Vec::new();
+   let mut graph = vec![Vec::new(); n];
    for i in 0..n {
-      let mut adj = Vec::new();
-      for j in 0..n {
+      for j in i..n {
          if j == i {continue;}
-         if rng.random_bool(p) {adj.push(j);}
+         if rng.random_bool(p) {
+            graph[i].push(j);
+            graph[j].push(i);
+         }
       }
-      graph.push(adj);
    }
 	run(&graph);
 }
