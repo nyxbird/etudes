@@ -21,7 +21,7 @@ fn gen_maze(width: usize, height: usize) -> Maze {
 
    while !stack.is_empty() {
       let &cell = stack.last().unwrap();
-      let adj = vec![
+      let adj = [
          (cell.0-1, cell.1),
          (cell.0, cell.1+1),
          (cell.0+1, cell.1),
@@ -52,12 +52,7 @@ fn gen_maze(width: usize, height: usize) -> Maze {
       }
    }
 
-   Maze {
-      width: width,
-      height: height,
-      rights,
-      downs: downs
-   }
+   Maze {width, height, rights, downs}
 }
 
 fn rand_grid(width: usize, height: usize) -> Maze {
@@ -75,12 +70,7 @@ fn rand_grid(width: usize, height: usize) -> Maze {
          downs[y][x] = rng.random();
       }
    }
-   Maze {
-      width: width,
-      height: height,
-      rights,
-      downs: downs
-   }
+   Maze {width, height, rights, downs}
 }
 
 fn corner_char(above: bool, right: bool, below: bool, left: bool) -> char {
@@ -89,19 +79,19 @@ fn corner_char(above: bool, right: bool, below: bool, left: bool) -> char {
       if right {4} else {0}+
       if below {2} else {0}+
       if left  {1} else {0};
-   return [
+   [
       '┼', '├', '┴', '└',
       '┤', '│', '┘', '╵',
       '┬', '┌', '─', '╶',
       '┐', '╷', '╴', ' ',
-   ][id];
+   ][id]
 }
 
 fn show_maze(maze: &Maze) {
    let mut rights = maze.rights.clone();
-   for y in 0..maze.height {
-      rights[y].insert(0, false);
-      rights[y].push(false);
+   for row in rights.iter_mut() {
+      row.insert(0, false);
+      row.push(false);
    }
    rights.insert(0, vec![true; maze.width+1]);
    rights.push(vec![true; maze.width+1]);
@@ -109,9 +99,9 @@ fn show_maze(maze: &Maze) {
    let mut downs = maze.downs.clone();
    downs.insert(0, vec![false; maze.width]);
    downs.push(vec![false; maze.width]);
-   for y in 0..maze.height+1 {
-      downs[y].insert(0, true);
-      downs[y].push(true);
+   for row in downs.iter_mut() {
+      row.insert(0, true);
+      row.push(true);
    }
 
    downs[0][1] = true;
